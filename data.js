@@ -48,17 +48,34 @@ const QUEST_DATA = [
   {
     id: "route",
     icon: "🗺️",
-    title: "Route & Planung",
+    title: "Route & Planung (Südschweden)",
     badge: "navigator",
     tasks: [
-      { id: "r1", text: "Fähre buchen (z.B. Rostock–Trelleborg / Puttgarden)", xp: 10 },
-      { id: "r2", text: "Stellplatz-Apps installieren (z.B. Park4Night, iOverlander)", xp: 10 },
+      { id: "r1", text: "Fähre Rostock–Trelleborg buchen", note: "Landet direkt in Skåne (Südschweden)", xp: 10 },
+      { id: "r2", text: "Stellplatz-Apps installieren (Park4Night, iOverlander)", xp: 10 },
       { id: "r3", text: "Allemansrätten (Jedermannsrecht) verstanden", note: "Wildcampen-Regeln kennen!", xp: 15 },
-      { id: "r4", text: "Tankstellen-Strategie planen (im Norden weite Strecken)", xp: 5 },
-      { id: "r5", text: "Highlights notiert (Stockholm, Göteborg, Schären, Lappland)", xp: 5 },
-      { id: "r6", text: "Maut/Umweltzonen-Apps (Stockholm/Göteborg) checken", xp: 5 },
+      { id: "r4", text: "Route durch Skåne, Småland & entlang der Küste skizzieren", xp: 10 },
+      { id: "r5", text: "Highlights notiert (Ystad, Öland, Glasriket, Göteborg)", xp: 5 },
+      { id: "r6", text: "Ölandbrücke & Fähren zu Inseln (z.B. Ven) checken", xp: 5 },
     ],
   },
+];
+
+/* Südschweden-Highlights – tippe eine Karte an, um sie auf deine Reiseliste zu setzen */
+const HIGHLIGHTS_DATA = [
+  { id: "h1", region: "Skåne", name: "Ystad & Österlen", icon: "🏘️", desc: "Verträumte Altstadt (Wallander-Krimis), Fachwerk und die schönen Strände & Apfelhöfe von Österlen." },
+  { id: "h2", region: "Skåne", name: "Ales Stenar", icon: "⛵", desc: "Beeindruckende Steinschiff-Setzung aus 59 Steinen hoch über dem Meer bei Kåseberga." },
+  { id: "h3", region: "Skåne", name: "Malmö & Öresundbrücke", icon: "🌉", desc: "Moderne Hafenstadt mit Turning Torso – und der spektakulären Brücke nach Kopenhagen." },
+  { id: "h4", region: "Skåne", name: "Kullaberg", icon: "🥾", desc: "Naturreservat mit Steilküste, Leuchtturm und Wanderwegen an der Nordwestspitze." },
+  { id: "h5", region: "Småland", name: "Glasriket", icon: "🔮", desc: "Das 'Glasreich' mit traditionellen Glashütten (Kosta Boda, Orrefors) mitten in den Wäldern." },
+  { id: "h6", region: "Småland", name: "Astrid Lindgrens Värld", icon: "🎠", desc: "Themenpark in Vimmerby rund um Pippi & Co. – ideal mit Kindern." },
+  { id: "h7", region: "Småland", name: "Grönåsens Älgpark", icon: "🫎", desc: "Elchpark bei Kosta – die fast garantierte Chance, einen echten Elch zu sehen." },
+  { id: "h8", region: "Öland", name: "Insel Öland", icon: "🌬️", desc: "Über die Ölandbrücke: Windmühlen, Borgholm-Schloss, lange Sandstrände & das weite Stora Alvaret." },
+  { id: "h9", region: "Blekinge", name: "Karlskrona", icon: "⚓", desc: "UNESCO-Welterbe als barocke Marinestadt, umgeben von einem traumhaften Schärengarten." },
+  { id: "h10", region: "Halland", name: "Varberg", icon: "🏖️", desc: "Festung am Meer, Badeleben und Kitesurf-Spots an der Westküste." },
+  { id: "h11", region: "Kalmar", name: "Kalmar Schloss", icon: "🏰", desc: "Eines der besterhaltenen Renaissance-Schlösser Schwedens – direkt am Tor zu Öland." },
+  { id: "h12", region: "Göteborg", name: "Göteborg & Schären", icon: "🦐", desc: "Lebendige Hafenstadt mit Liseberg, Fischmarkt 'Feskekôrka' und autofreiem Südschärengarten." },
+  { id: "h13", region: "Seen", name: "Vättern & Gränna", icon: "🍬", desc: "Riesensee, das Polkagris-Zuckerstangen-Städtchen Gränna und die Insel Visingsö per Fähre." },
 ];
 
 const QUIZ_DATA = [
@@ -125,6 +142,40 @@ const QUIZ_DATA = [
     explain: "Innerorts gelten in Schweden oft 30 oder 40 km/h (statt der in DE üblichen 50). Achte auf die Schilder – die Limits sind häufig niedriger.",
   },
   {
+    q: "In welcher südschwedischen Stadt spielen die Wallander-Krimis?",
+    options: ["Malmö", "Ystad", "Kalmar", "Göteborg"],
+    correct: 1,
+    explain: "Die Kriminalromane von Henning Mankell spielen in Ystad in Skåne – einem charmanten Städtchen mit Fachwerk-Altstadt direkt am Meer.",
+  },
+  {
+    q: "Was verbirgt sich hinter dem südschwedischen 'Glasriket'?",
+    options: [
+      "Ein Freizeitpark mit Achterbahnen",
+      "Eine Region in Småland mit traditionellen Glashütten",
+      "Ein gläsernes Einkaufszentrum in Malmö",
+      "Ein See, der im Winter glasklar gefriert",
+    ],
+    correct: 1,
+    explain: "Das 'Glasreich' in Småland ist berühmt für seine Glasbläsereien wie Kosta Boda und Orrefors – ein schönes Ausflugsziel zwischen den Wäldern.",
+  },
+  {
+    q: "Wie erreicht man die südschwedische Insel Öland mit dem Wohnmobil?",
+    options: [
+      "Nur per Fähre",
+      "Über die 6 km lange Ölandbrücke von Kalmar aus",
+      "Über einen Tunnel",
+      "Gar nicht – Öland ist gesperrt",
+    ],
+    correct: 1,
+    explain: "Die Ölandbrücke verbindet Kalmar auf dem Festland mit der Insel Öland – mit rund 6 km eine der längsten Brücken Europas.",
+  },
+  {
+    q: "Wo landet die Fähre von Rostock in Südschweden?",
+    options: ["Göteborg", "Trelleborg", "Stockholm", "Helsingborg"],
+    correct: 1,
+    explain: "Die Fähre Rostock–Trelleborg bringt dich direkt nach Skåne – dem perfekten Startpunkt für eine Südschweden-Rundreise.",
+  },
+  {
     q: "Was ist beim Übernachten mit dem Wohnmobil zu beachten?",
     options: [
       "Man darf dank Allemansrätten überall frei stehen",
@@ -157,6 +208,7 @@ const BADGE_DATA = [
   { id: "van_master", icon: "🔧", name: "Schrauber-König", desc: "Wohnmobil-Check komplett" },
   { id: "packer", icon: "🎒", name: "Pack-Profi", desc: "Alles eingepackt" },
   { id: "navigator", icon: "🧭", name: "Navigator", desc: "Route komplett geplant" },
+  { id: "south_planner", icon: "🗺️", name: "Südschweden-Planer", desc: "6+ Highlights eingeplant" },
   { id: "quiz_ace", icon: "🧠", name: "Schweden-Kenner", desc: "Quiz mit Bestnote bestanden" },
   { id: "linguist", icon: "🗣️", name: "Sprach-Talent", desc: "Alle Schwedisch-Karten gelernt" },
   { id: "level5", icon: "⭐", name: "Aufsteiger", desc: "Level 5 erreicht" },
@@ -164,12 +216,13 @@ const BADGE_DATA = [
 ];
 
 const FACTS_DATA = [
-  { title: "🚐 Wohnmobil-Übernachtung", text: "Das Jedermannsrecht gilt nur eingeschränkt für Wohnmobile. Eine Nacht zum Ausruhen ist oft ok – richtiges Campen braucht aber einen Stellplatz oder die Erlaubnis des Landbesitzers." },
-  { title: "💳 Bargeldlos glücklich", text: "Schweden ist fast komplett bargeldlos. Kreditkarte/kontaktlos zahlst du überall – von der Hütte bis zur öffentlichen Toilette. Gezahlt wird in SEK." },
-  { title: "🌅 Mitternachtssonne", text: "Im Norden (Lappland) geht die Sonne im Hochsommer kaum unter. Eine Schlafmaske und Verdunkelung im Womo helfen beim Schlafen." },
-  { title: "🦟 Mückenalarm", text: "Rund um Seen und im Norden gibt es im Sommer extrem viele Mücken. Mückenspray, Moskitonetz und lange Kleidung einpacken." },
-  { title: "⛽ Tanken im Norden", text: "Im dünn besiedelten Norden liegen Tankstellen weit auseinander. Tank rechtzeitig auffüllen und Reservekanister erwägen." },
-  { title: "🚦 Verkehrsregeln", text: "Lichtpflicht rund um die Uhr, 0,2 ‰ Promillegrenze, niedrige Ortslimits (30/40), Warnweste Pflicht. Elche queren v.a. in der Dämmerung – vorsichtig fahren!" },
-  { title: "🛳️ Anreise per Fähre", text: "Beliebte Routen: Rostock–Trelleborg, Puttgarden–Rødby (durch Dänemark) oder über die Öresundbrücke. Früh buchen spart Geld." },
-  { title: "♻️ Ver- & Entsorgung", text: "Viele Stellplätze und Tankstellen bieten 'Latrintömning' (Toiletten-Entsorgung) und Frischwasser. Apps wie Park4Night zeigen Stationen." },
+  { title: "🛳️ Anreise nach Südschweden", text: "Schnellster Weg: Fähre Rostock–Trelleborg (ca. 6 Std.) – du landest direkt in Skåne. Alternativ über Dänemark und die Öresundbrücke nach Malmö. Früh buchen spart Geld." },
+  { title: "🏖️ Skåne & Österlen", text: "Der äußerste Süden überrascht mit Sandstränden, Rapsfeldern, Apfelhöfen und Kunst. Highlights: Ystad, Ales Stenar und die Halbinsel Österlen." },
+  { title: "🔮 Glasriket (Småland)", text: "Zwischen den Wäldern Smålands liegen berühmte Glashütten wie Kosta Boda und Orrefors. Viele bieten Vorführungen und Werksverkauf – schöner Regentag-Tipp." },
+  { title: "🌬️ Öland – Sonneninsel", text: "Über die 6 km lange Ölandbrücke erreichbar. Windmühlen, das Schloss Borgholm, das karge Stora Alvaret (UNESCO) und viele Stellplätze – sonnigste Region Schwedens." },
+  { title: "🚐 Wohnmobil-Übernachtung", text: "Das Jedermannsrecht gilt für Wohnmobile nur eingeschränkt. Eine Nacht zum Ausruhen ist oft ok – richtiges Campen braucht einen Stellplatz oder die Erlaubnis des Landbesitzers." },
+  { title: "💳 Bargeldlos glücklich", text: "Schweden ist fast komplett bargeldlos. Kreditkarte/kontaktlos zahlst du überall – von der Hütte bis zur Toilette. Gezahlt wird in SEK, nicht in Euro." },
+  { title: "🚦 Verkehr & Elche", text: "Lichtpflicht rund um die Uhr, 0,2 ‰ Promillegrenze, niedrige Ortslimits (30/40), Warnweste Pflicht. Auch in Småland queren Elche – v.a. in der Dämmerung vorsichtig fahren!" },
+  { title: "🦟 Mückenschutz", text: "Rund um die vielen Seen Smålands gibt es im Sommer reichlich Mücken. Mückenspray, Moskitonetz und lange Kleidung einpacken." },
+  { title: "♻️ Ver- & Entsorgung", text: "Viele Stellplätze und Tankstellen bieten 'Latrintömning' (Toiletten-Entsorgung) und Frischwasser. Apps wie Park4Night zeigen Stationen in ganz Südschweden." },
 ];

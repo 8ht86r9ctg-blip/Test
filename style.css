@@ -166,6 +166,31 @@ main { padding: 0 22px; max-width: 1000px; margin: 0 auto; }
 .phrase-pron { font-size: 13px; color: var(--muted); margin-top: 4px; display: none; }
 .phrase-card.revealed .phrase-pron { display: block; }
 
+/* SÜDSCHWEDEN HIGHLIGHTS */
+.route-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.region-chip {
+  background: var(--panel); color: var(--muted); border: 1px solid transparent;
+  padding: 6px 14px; border-radius: 20px; cursor: pointer; font-size: 13px; transition: all .15s;
+}
+.region-chip:hover { color: var(--text); }
+.region-chip.active { background: var(--blue); color: #fff; border-color: var(--yellow); }
+
+.highlight-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.highlight {
+  background: var(--panel); border-radius: 16px; padding: 18px; box-shadow: var(--shadow);
+  cursor: pointer; border: 2px solid transparent; transition: all .15s; position: relative;
+}
+.highlight:hover { transform: translateY(-3px); border-color: var(--blue); }
+.highlight.planned { border-color: var(--yellow); background: linear-gradient(180deg, var(--panel) 0%, #213a52 100%); }
+.hl-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.hl-icon { font-size: 28px; }
+.hl-region { font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--blue); background: rgba(0,106,167,.18); padding: 3px 8px; border-radius: 10px; }
+.highlight.planned .hl-region { color: var(--yellow); background: rgba(254,204,0,.15); }
+.hl-name { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+.hl-desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
+.hl-flag { position: absolute; top: 14px; right: 14px; font-size: 20px; opacity: 0; transition: opacity .2s; }
+.highlight.planned .hl-flag { opacity: 1; }
+
 /* BADGES */
 .badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
 .badge {

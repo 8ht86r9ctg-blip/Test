@@ -26,6 +26,7 @@
 
   <nav class="tabs" id="tabs">
     <button class="tab active" data-tab="quests">🎯 Missionen</button>
+    <button class="tab" data-tab="route">🧭 Südschweden</button>
     <button class="tab" data-tab="quiz">🧠 Wissensquiz</button>
     <button class="tab" data-tab="phrases">🗣️ Schwedisch</button>
     <button class="tab" data-tab="badges">🏅 Abzeichen</button>
@@ -47,6 +48,22 @@
         <button class="btn-ghost" id="resetBtn">↺ Fortschritt zurücksetzen</button>
       </div>
       <div id="questCategories"></div>
+    </section>
+
+    <!-- SÜDSCHWEDEN ROUTE / HIGHLIGHTS -->
+    <section class="panel" id="route">
+      <div class="panel-head">
+        <h2>🧭 Südschweden-Highlights</h2>
+        <p>Tippe ein Ziel an, um es auf deine Reiseliste zu setzen. Plane mind. 6 Stopps für ein Abzeichen!</p>
+      </div>
+      <div class="quest-controls">
+        <div class="progress-summary">
+          <strong id="planDone">0</strong> von <strong id="planTotal">0</strong> Zielen auf deiner Liste
+          <div class="mini-bar"><div class="mini-fill" id="planBar"></div></div>
+        </div>
+      </div>
+      <div class="route-filters" id="routeFilters"></div>
+      <div class="highlight-grid" id="highlightGrid"></div>
     </section>
 
     <!-- QUIZ -->

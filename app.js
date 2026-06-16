@@ -11,6 +11,7 @@ const defaultState = () => ({
   tasks: {},        // taskId -> true
   phrases: {},      // phraseId -> revealed/learned
   badges: {},       // badgeId -> true
+  plan: {},         // highlightId -> true (auf Reiseliste)
   xp: 0,
   bestQuiz: 0,
 });
@@ -285,6 +286,67 @@ function renderQuizResult() {
   document.getElementById("restartQuiz").addEventListener("click", startQuiz);
 }
 
+/* ---------- Südschweden-Highlights ---------- */
+let routeFilter = "Alle";
+
+function renderHighlights() {
+  // Region-Filter-Chips
+  const regions = ["Alle", ...new Set(HIGHLIGHTS_DATA.map(h => h.region))];
+  const filters = document.getElementById("routeFilters");
+  filters.innerHTML = "";
+  regions.forEach(r => {
+    const chip = document.createElement("button");
+    chip.className = "region-chip" + (r === routeFilter ? " active" : "");
+    chip.textContent = r;
+    chip.addEventListener("click", () => { routeFilter = r; renderHighlights(); });
+    filters.appendChild(chip);
+  });
+
+  // Highlight-Karten
+  const grid = document.getElementById("highlightGrid");
+  grid.innerHTML = "";
+  const list = HIGHLIGHTS_DATA.filter(h => routeFilter === "Alle" || h.region === routeFilter);
+  list.forEach(h => {
+    const planned = !!state.plan[h.id];
+    const card = document.createElement("div");
+    card.className = "highlight" + (planned ? " planned" : "");
+    card.innerHTML = `
+      <div class="hl-flag">📍</div>
+      <div class="hl-top">
+        <span class="hl-icon">${h.icon}</span>
+        <span class="hl-region">${h.region}</span>
+      </div>
+      <div class="hl-name">${h.name}</div>
+      <div class="hl-desc">${h.desc}</div>`;
+    card.addEventListener("click", () => toggleHighlight(h));
+    grid.appendChild(card);
+  });
+
+  // Fortschritt
+  const total = HIGHLIGHTS_DATA.length;
+  const done = HIGHLIGHTS_DATA.filter(h => state.plan[h.id]).length;
+  document.getElementById("planDone").textContent = done;
+  document.getElementById("planTotal").textContent = total;
+  document.getElementById("planBar").style.width = (done / total * 100) + "%";
+}
+
+function toggleHighlight(h) {
+  if (state.plan[h.id]) {
+    delete state.plan[h.id];
+    addXp(-5);
+  } else {
+    state.plan[h.id] = true;
+    addXp(5);
+    showToast(`📍 ${h.name} auf die Reiseliste gesetzt (+5 XP)`);
+  }
+  const planned = HIGHLIGHTS_DATA.filter(x => state.plan[x.id]).length;
+  if (planned >= 6) awardBadge("south_planner", true);
+  else if (state.badges.south_planner) delete state.badges.south_planner;
+  saveState();
+  renderHighlights();
+  renderBadges();
+}
+
 /* ---------- Facts ---------- */
 function renderFacts() {
   const grid = document.getElementById("factsGrid");
@@ -301,6 +363,7 @@ function renderFacts() {
 function renderAll() {
   renderPlayer();
   renderQuests();
+  renderHighlights();
   renderBadges();
   renderPhrases();
   renderFacts();
