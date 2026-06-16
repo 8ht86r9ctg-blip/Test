@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schweden-Quest 🇸🇪🚐 – Wohnmobil-Camping vorbereiten</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-flag">🇸🇪</span>
+      <h1>Schweden-Quest <span class="brand-van">🚐</span></h1>
+    </div>
+    <div class="player">
+      <div class="level-badge" id="levelBadge">Lvl 1</div>
+      <div class="xp-wrap">
+        <div class="xp-info">
+          <span id="rankName">Camping-Neuling</span>
+          <span id="xpText">0 / 100 XP</span>
+        </div>
+        <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="quests">🎯 Missionen</button>
+    <button class="tab" data-tab="quiz">🧠 Wissensquiz</button>
+    <button class="tab" data-tab="phrases">🗣️ Schwedisch</button>
+    <button class="tab" data-tab="badges">🏅 Abzeichen</button>
+    <button class="tab" data-tab="facts">💡 Tipps</button>
+  </nav>
+
+  <main>
+    <!-- MISSIONS / QUESTS -->
+    <section class="panel active" id="quests">
+      <div class="panel-head">
+        <h2>🎯 Vorbereitungs-Missionen</h2>
+        <p>Hake erledigte Aufgaben ab und sammle XP. Schließe ganze Kategorien ab für Bonus-Abzeichen!</p>
+      </div>
+      <div class="quest-controls">
+        <div class="progress-summary">
+          <strong id="questDone">0</strong> von <strong id="questTotal">0</strong> Aufgaben erledigt
+          <div class="mini-bar"><div class="mini-fill" id="questBar"></div></div>
+        </div>
+        <button class="btn-ghost" id="resetBtn">↺ Fortschritt zurücksetzen</button>
+      </div>
+      <div id="questCategories"></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="panel" id="quiz">
+      <div class="panel-head">
+        <h2>🧠 Schweden-Wissensquiz</h2>
+        <p>Teste, wie fit du für Schweden bist. Jede richtige Antwort gibt XP!</p>
+      </div>
+      <div id="quizArea"></div>
+    </section>
+
+    <!-- PHRASES -->
+    <section class="panel" id="phrases">
+      <div class="panel-head">
+        <h2>🗣️ Schwedisch für Camper</h2>
+        <p>Tippe auf eine Karte, um Aussprache und Bedeutung aufzudecken. Lerne alle für ein Abzeichen!</p>
+      </div>
+      <div class="phrase-grid" id="phraseGrid"></div>
+    </section>
+
+    <!-- BADGES -->
+    <section class="panel" id="badges">
+      <div class="panel-head">
+        <h2>🏅 Deine Abzeichen</h2>
+        <p>Schalte Erfolge frei, indem du Missionen abschließt und das Quiz meisterst.</p>
+      </div>
+      <div class="badge-grid" id="badgeGrid"></div>
+    </section>
+
+    <!-- FACTS / TIPS -->
+    <section class="panel" id="facts">
+      <div class="panel-head">
+        <h2>💡 Tipps & Wissenswertes</h2>
+        <p>Wichtige Infos für deinen Wohnmobil-Trip durch Schweden.</p>
+      </div>
+      <div class="facts-grid" id="factsGrid"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <footer class="footer">
+    <p>Schweden-Quest · Dein Fortschritt wird lokal in deinem Browser gespeichert · God resa! 🌲</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
